@@ -55,7 +55,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .hero .art{position:absolute;z-index:-1;top:24px;right:max(calc(50vw - 480px),12vw);width:min(980px,78vw);
  mask:linear-gradient(90deg,transparent,#000 30%,#000 86%,transparent),linear-gradient(#000 74%,transparent);mask-composite:intersect}
 .stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;height:100%}
-.stage>div:first-child{padding-block:120px 56px}
+.stage>div:first-child{position:relative;z-index:1;padding-block:120px 56px}
 .stage .lead{max-width:36ch;color:#dcdce4}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}
 .cta a:not(.btn){font-weight:600;padding:12px 0;text-underline-offset:5px;text-decoration-color:var(--bright)}
@@ -146,7 +146,7 @@ details p{padding-bottom:22px}
 .end img{width:clamp(200px,26vw,320px);margin:0 auto 12px}
 .end p{margin:20px auto 30px}
 footer{border-top:1px solid #1d1d24;padding-block:30px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}footer p{max-width:72ch}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}footer p{max-width:72ch}.ig{font-weight:600;padding:12px 0;text-underline-offset:4px}
 
 @media(max-width:860px){
  .climb{height:560vh}
@@ -180,7 +180,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}footer
 <header><div class="wrap">
   <a class="logo" href="#main"><img data-src="img/crowns/{r}.webp" src="img/crowns/SSS.webp" alt="">RANKVY</a>
   <nav aria-label="Main"><a href="#ranks">Ranks</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#faq">FAQ</a></nav>
-  <a class="btn" href="#launch">Coming soon</a>
+  <a class="btn" href="https://www.instagram.com/rankvy.app">Follow us</a>
 </div></header>
 
 <main id="main">
@@ -189,8 +189,8 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}footer
   <div class="wrap stage">
     <div>
       <h1 class="metal">Earn<br>your rank.</h1>
-      <p class="lead">RANKVY turns your real strength into a rank, from F to Z. Weights and calisthenics, in one app.</p>
-      <div class="cta"><a class="btn" href="#launch">Coming soon to Android</a><a href="#ranks">See how ranks work</a></div>
+      <p class="lead">RANKVY turns your real strength into a rank, from F to Z. Weights and calisthenics, in one app. Coming soon to Android.</p>
+      <div class="cta"><a class="btn" href="https://www.instagram.com/rankvy.app">Follow the launch</a><a href="#ranks">See how ranks work</a></div>
     </div>
     <div class="phone"><div><img data-src="img/home/{r}.webp" src="img/home/SSS.webp" width="780" height="1688" alt="RANKVY home screen with rank, level, weekly streak and progress"></div></div>
   </div>
@@ -270,7 +270,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}footer
 <section id="faq" style="padding-top:0"><div class="wrap faq">
   <h2>Before you ask.</h2>
   <div>
-    <details open><summary>When does RANKVY come out?</summary><p>Soon, on Android. The date isn’t set yet.</p></details>
+    <details open><summary>When does RANKVY come out?</summary><p>Soon, on Android. The date isn’t set yet. We’ll announce it on <a href="https://www.instagram.com/rankvy.app">Instagram</a>.</p></details>
     <details><summary>Do I need a gym?</summary><p>No. Tell the app what you have, from nothing at all to a full gym, and your program uses only that.</p></details>
     <details><summary>I’m a beginner. Is it for me?</summary><p>Yes. Your first logged performance puts you on the ladder at rank F, and every skill tree starts with easy steps.</p></details>
     <details><summary>Do I need an account?</summary><p>No. You can use the app without one, and your training data stays on your phone.</p></details>
@@ -283,15 +283,16 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}footer
 <section class="end" id="launch"><div class="wrap">
   <img loading="lazy" src="img/crowns/Z-large.webp" width="560" height="560" alt="The golden crown of rank Z">
   <h2>Nobody starts at the top.</h2>
-  <p class="lead">Everyone begins at F. How far you go is up to you.</p>
-  <!-- When the app is live, replace this span with a link to its Google Play page. -->
-  <span class="btn">Coming soon to Android</span>
+  <p class="lead">RANKVY is coming soon to Android. Follow @rankvy.app on Instagram to know the day it lands.</p>
+  <!-- When the app is live, point the three "Follow" buttons to its Google Play page. -->
+  <a class="btn" href="https://www.instagram.com/rankvy.app">Follow on Instagram</a>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <a class="logo" href="#main"><img data-src="img/crowns/{r}.webp" src="img/crowns/SSS.webp" alt="">RANKVY</a>
   <p>App screens show sample data. Programs and calorie figures are a guide, not medical advice.</p>
+  <a class="ig" href="https://www.instagram.com/rankvy.app">Instagram</a>
 </div></footer>
 
 <script>

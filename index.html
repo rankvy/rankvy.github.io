@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-rank="SSS">
+<head>
+<meta charset="utf-8">
+<title>RANKVY</title>
+<meta name="claude:search" content="Launch website for RANKVY, a weights and calisthenics training app coming to Android. Scrolling climbs a pinned phone through ten ranks, F to Z, with bursting crowns; picking a crown recolours the whole page. Black and silver, metallic, rounded, anime-style art with phone mock-ups, skill trees, animated exercise demos and an FAQ. App landing page, coming-soon page.">
+<meta name="description" content="RANKVY turns your real strength into a rank, from F to Z. Weights and calisthenics in one app. Coming soon to Android.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* The ten rank colours come straight from the app (src/theme/palettes.ts). Registered so they can fade. */
+@property --deep{syntax:'<color>';inherits:true;initial-value:#51515F}
+@property --main{syntax:'<color>';inherits:true;initial-value:#A9A9BB}
+@property --bright{syntax:'<color>';inherits:true;initial-value:#EDEDF6}
+@property --soft{syntax:'<color>';inherits:true;initial-value:#FFFFFF}
+html{--bg:#050507;--text:#FAFAFC;--mute:#B4B4C0;color-scheme:dark;background:var(--bg);scroll-behavior:smooth;scroll-padding-top:96px;transition:--deep .5s,--main .5s,--bright .5s,--soft .5s}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.logo,.letter{font-family:'Exo 2','Arial Black',sans-serif;font-weight:800;font-style:italic;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(52px,8vw,104px);letter-spacing:-.02em}
+h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.015em}
+h3{font-size:clamp(23px,2.2vw,29px);line-height:1.12}
+p{color:var(--mute);max-width:60ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--soft);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1240px,100% - clamp(32px,8vw,96px));margin-inline:auto}
+section{padding-block:clamp(72px,10vw,136px);position:relative}
+.metal{width:fit-content;padding:0 .12em .12em 0;margin-bottom:-.12em;color:transparent;background:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%) 130% 0/250% 100% no-repeat,linear-gradient(#fff 22%,var(--bright) 50%,var(--main) 56%,var(--soft) 82%);-webkit-background-clip:text;background-clip:text;animation:sheen 1.8s .4s ease-in-out both}
+@keyframes sheen{to{background-position:-40% 0,0 0}}
+.lead{font-size:clamp(17px,1.5vw,20px);margin-top:20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:20;background:#fff;color:#000;padding:10px}
+
+header{position:sticky;top:12px;z-index:10;height:64px;margin-bottom:-64px}
+header .wrap{display:flex;align-items:center;gap:28px;height:64px;padding:0 10px 0 20px;border-radius:999px;background:rgb(14 14 18/.86);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1),inset 0 1px 0 rgb(255 255 255/.12),0 12px 40px rgb(0 0 0/.5)}
+.logo{display:flex;align-items:center;gap:9px;font-size:24px;text-decoration:none;margin-right:auto}
+.logo img{width:36px;height:36px}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:12px 0;color:var(--mute)}nav a:hover{color:#fff}
+
+.plate{border-radius:28px;overflow:hidden}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;background:linear-gradient(#fff,var(--soft) 45%,color-mix(in srgb,var(--bright) 80%,var(--main)));color:#0a0a0d;font-weight:700;text-decoration:none;box-shadow:inset 0 1px 0 #fff,0 10px 34px color-mix(in srgb,var(--main) 38%,transparent);transition:transform .2s,box-shadow .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgb(255 255 255/.95) 50%,transparent 62%);transform:translateX(-110%)}
+a.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 14px 44px color-mix(in srgb,var(--main) 60%,transparent)}
+a.btn:hover::after{transform:translateX(110%);transition:transform .6s}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+.hero{padding-block:0;overflow:clip;isolation:isolate;height:88vh;height:88svh;min-height:560px;max-height:860px}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .art{position:absolute;z-index:-1;top:24px;right:max(calc(50vw - 480px),12vw);width:min(980px,78vw);
+ mask:linear-gradient(90deg,transparent,#000 30%,#000 86%,transparent),linear-gradient(#000 74%,transparent);mask-composite:intersect}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;height:100%}
+.stage>div:first-child{padding-block:120px 56px}
+.stage .lead{max-width:36ch;color:#dcdce4}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}
+.cta a:not(.btn){font-weight:600;padding:12px 0;text-underline-offset:5px;text-decoration-color:var(--bright)}
+.stage .phone{width:min(300px,100%);margin:104px 0 0 auto;align-self:start}
+
+.phone{background:#050507;border-radius:42px;padding:9px;box-shadow:inset 0 0 0 2px #5b5b66,inset 0 0 0 5px #17171c,0 0 0 1px #000,0 30px 80px color-mix(in srgb,var(--main) 34%,transparent)}
+.phone div{border-radius:33px;overflow:hidden;background:#050507;padding-top:26px;position:relative}
+.phone div::before{content:"";position:absolute;top:9px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#1b1b21;box-shadow:inset 0 0 0 2px #2b2b33}
+.phone img{width:100%;aspect-ratio:390/844}
+
+.picker{position:relative;background:linear-gradient(color-mix(in srgb,var(--deep) 60%,#08080b),#08080b);border-top:1px solid var(--main);padding-block:22px 26px}
+.picker .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-bottom:12px}
+.picker b{font-size:17px}.picker p{font-size:15px}
+.crowns{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.crowns label{border-radius:20px;position:relative;display:grid;justify-items:center;padding:6px 2px 8px;cursor:pointer;opacity:.62;transition:opacity .2s,transform .2s}
+.crowns input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.crowns img{width:min(84px,100%);aspect-ratio:1}
+.crowns .letter{font-size:22px}
+.crowns label:hover{opacity:1}
+.crowns label:has(:checked){opacity:1;transform:translateY(-4px);background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1.5px var(--bright)}
+.crowns label:has(:focus-visible){outline:3px solid #fff}
+
+/* The climb: a pinned scene. Scrolling takes the phone from rank F to rank Z. */
+.climb{height:620vh;padding:0;transition:--deep .45s,--main .45s,--bright .45s,--soft .45s}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;perspective:1400px;
+ background:radial-gradient(52% 60% at 50% 52%,var(--main),color-mix(in srgb,var(--deep) 80%,#050507) 46%,transparent 100%),#050507}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.ghost{position:absolute;z-index:-1;inset:0;display:grid;place-items:center;font-size:min(62vw,92vh);letter-spacing:-.06em;color:rgb(255 255 255/.13);white-space:nowrap}
+.pin .phone{--w:min(330px,33vh);position:absolute;left:50%;top:54%;width:var(--w);margin:calc(var(--w)*-1.12) 0 0 calc(var(--w)/-2);will-change:transform}
+.pin .phone img{position:absolute;left:0;top:26px;visibility:hidden}
+.pin .phone #screens{aspect-ratio:390/870}
+.phone .scan::before{display:none}
+.phone .scan{position:absolute;left:0;right:0;height:5px;margin-top:-2px;padding:0;border-radius:0;overflow:visible;aspect-ratio:auto;background:#fff;box-shadow:0 0 26px 9px var(--bright);opacity:0}
+.pin .say{position:absolute;left:max(24px,calc(50vw - 592px));top:50%;translate:0 -50%;width:min(330px,28vw)}
+.pin .say p{color:#e6e6ee;margin-top:14px}
+.big{position:absolute;right:max(24px,calc(50vw - 592px));top:50%;translate:0 -50%;width:min(330px,28vw);text-align:center}
+.big img{width:min(290px,100%);margin:auto}
+.big .letter{font-size:clamp(30px,3.6vw,48px)}
+.big p{margin:8px auto 0;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{0%{transform:scale(.35) rotate(-14deg);opacity:0}45%{opacity:1}}
+.ladder{position:absolute;left:50%;bottom:26px;translate:-50%;display:flex;gap:6px;width:min(620px,100% - 40px)}
+.ladder i{flex:1;height:8px;border-radius:9px;background:rgb(255 255 255/.18);overflow:hidden}
+.ladder i::after{content:"";display:block;height:100%;border-radius:9px;background:var(--c);transform:scaleX(var(--f,0));transform-origin:0 0}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,7vw,104px);align-items:center}
+.two .phone{width:min(340px,100%);margin-inline:auto}
+.rows li{padding-block:22px;border-top:1px solid #26262e}
+.rows{margin-top:36px}.rows p{margin-top:6px}
+
+.slab{background:linear-gradient(155deg,color-mix(in srgb,var(--deep) 88%,#050507),color-mix(in srgb,var(--deep) 34%,#050507) 70%)}
+.slab p{color:color-mix(in srgb,var(--soft) 45%,#d4d4dc)}
+.trees{display:grid;gap:10px;margin-top:36px}
+.trees li{display:grid;grid-template-columns:104px 1fr 34px;gap:14px;align-items:center;font-weight:600;font-size:16px}
+.trees i{display:block;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--main),var(--soft))}
+.trees span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.films figure{background:#fff;color:#0b0b0f}
+.films .reel{aspect-ratio:480/340;background-size:600% auto}
+.films figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px 14px;font-weight:700}
+.films figcaption span{display:flex;align-items:center;gap:4px;font-size:15px;white-space:nowrap}
+.films figcaption img{width:34px;height:34px}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.pair div{position:relative;min-height:clamp(230px,30vw,380px);display:flex;flex-direction:column;justify-content:flex-end;padding:26px;overflow:hidden;background:#0a0a0e;isolation:isolate}
+.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;mask:linear-gradient(#000 45%,rgb(0 0 0/.22))}
+.pair p{color:#e2e2ea}
+
+.steps{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(20px,3vw,44px);align-items:start;margin-top:clamp(72px,9vw,120px)}
+.steps .phone{width:clamp(210px,23vw,290px)}.steps .phone:last-child{margin-top:64px}
+
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}.versus div{border-radius:32px}
+.versus div{padding:clamp(26px,4vw,52px)}
+.versus .xp{background:#15151b}.versus .rk{background:var(--soft);color:#0a0a0d}
+.versus h3{font-size:clamp(44px,6vw,84px)}
+.versus li{padding-block:12px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.versus ul{margin-top:22px}
+
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,6vw,90px)}
+details{background:#121217;border-radius:24px;margin-bottom:10px;padding-inline:24px}
+summary{display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--bright)}details[open] summary::after{content:"\2212"}
+details p{padding-bottom:22px}
+
+.end{text-align:center;overflow:clip;background:radial-gradient(60% 70% at 50% 42%,color-mix(in srgb,var(--deep) 90%,transparent),transparent),var(--bg)}
+.end img{width:clamp(200px,26vw,320px);margin:0 auto 12px}
+.end p{margin:20px auto 30px}
+footer{border-top:1px solid #1d1d24;padding-block:30px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}footer p{max-width:72ch}
+
+@media(max-width:860px){
+ .climb{height:560vh}
+ .pin .say{left:16px;right:16px;top:92px;translate:none;width:auto;text-align:center}.pin .say h2{font-size:clamp(32px,8.6vw,48px)}.pin .say p{display:none}
+ .pin .phone{--w:min(250px,58vw,28svh);top:auto;bottom:132px;margin-top:0}
+ .big{right:auto;left:50%;top:auto;bottom:52px;translate:-50%;width:100%;z-index:2}
+ .big img{width:min(190px,22svh);margin-bottom:-6px}.big .letter{font-size:30px}.big p{margin-top:2px}
+ nav{display:none}
+ .hero .art{width:max(128vw,560px);right:-24vw;top:56px}
+ .stage{grid-template-columns:minmax(0,1fr);gap:0;align-content:start}
+ .stage>div:first-child{padding-top:clamp(190px,30svh,300px);padding-bottom:0}
+  .stage .phone{display:none}
+ .hero{height:auto;min-height:0;max-height:none;padding-bottom:36px}.hero::after{height:60px}
+ .crowns{grid-template-columns:repeat(5,minmax(0,1fr))}.crowns img{width:64px}
+ .two,.faq{grid-template-columns:minmax(0,1fr)}
+ .two .phone{order:2}
+ .films{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps>div:first-child{grid-column:1/-1}.steps .phone{width:100%;max-width:290px;border-radius:30px;padding:6px}.steps .phone div{border-radius:25px}
+ .steps .phone:last-child{margin-top:40px}
+}
+@media(max-width:560px){
+ .films figcaption{padding:8px 12px 12px;font-size:14px;flex-direction:column;align-items:flex-start;gap:0}
+ .films figcaption img{width:26px;height:26px}
+ .pair,.versus{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.metal,.pop{animation:none}.climb{transition:none}.btn,.btn::after{transition:none!important}html,.crowns label{transition:none;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="logo" href="#main"><img data-src="img/crowns/{r}.webp" src="img/crowns/SSS.webp" alt="">RANKVY</a>
+  <nav aria-label="Main"><a href="#ranks">Ranks</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#launch">Coming soon</a>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <img class="art" data-src="img/art/home-{r}.webp" src="img/art/home-SSS.webp" width="1132" height="684" alt="">
+  <div class="wrap stage">
+    <div>
+      <h1 class="metal">Earn<br>your rank.</h1>
+      <p class="lead">RANKVY turns your real strength into a rank, from F to Z. Weights and calisthenics, in one app.</p>
+      <div class="cta"><a class="btn" href="#launch">Coming soon to Android</a><a href="#ranks">See how ranks work</a></div>
+    </div>
+    <div class="phone"><div><img data-src="img/home/{r}.webp" src="img/home/SSS.webp" width="780" height="1688" alt="RANKVY home screen with rank, level, weekly streak and progress"></div></div>
+  </div>
+</section>
+
+<section class="climb" id="climb"><div class="pin">
+  <div class="ghost letter" id="ghost" aria-hidden="true">F</div>
+  <div class="say"><h2>Climb from F to Z.</h2><p>Every rank you reach breaks your old crown and repaints the app.</p></div>
+  <div class="phone" id="climbPhone"><div id="screens"></div></div>
+  <div class="big"><img id="bigCrown" src="img/crowns/F-large.webp" width="560" height="560" alt=""><div class="letter" id="bigName">Beginner</div><p><span id="pts">0</span> strength points</p></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="ladder" id="ladder" aria-hidden="true"></div>
+</div></section>
+
+<div class="picker" id="pick"><div class="wrap">
+    <div class="top"><b id="now" aria-live="polite">Rank SSS, Legendary</b><p>Tap a crown to see the app in that colour.</p></div>
+    <div class="crowns" id="crowns" role="radiogroup" aria-label="Choose a rank"></div>
+  </div></div>
+
+<section id="ranks"><div class="wrap two">
+  <div class="phone"><div><img loading="lazy" data-src="img/screens/bodygraph-{r}.webp" src="img/screens/bodygraph-SSS.webp" width="780" height="1688" alt="Bodygraph screen: each muscle coloured by its own rank"></div></div>
+  <div>
+    <h2>See your body, ranked.</h2>
+    <p class="lead">Each muscle lights up in the colour of the rank it has reached. Strong back, forgotten calves: you see it at a glance.</p>
+    <ul class="rows">
+      <li><h3>Judged on performance</h3><p>Every rank comes from your best clean set, compared to your body weight. Sloppy sets stay in your log but don’t count.</p></li>
+      <li><h3>12 muscles, one overall rank</h3><p>Your overall rank averages the major muscle groups, so skipping legs will show.</p></li>
+      <li><h3>What you earn, you keep</h3><p>Rest, travel, get busy. Your rank never goes down.</p></li>
+      <li><h3>The top is guarded</h3><p>SSS and Z take a guided strength test: one clean set, under fixed conditions.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="skills" class="slab"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>291 skills on nine trees.</h2>
+      <p class="lead">Start with a push-up. Follow the branches to a planche, a front lever or a human flag. Pick your goal and the map lights the path to it.</p>
+      <ul class="trees" id="trees"></ul>
+    </div>
+    <div class="phone"><div><img loading="lazy" data-src="img/screens/skill-tree-{r}.webp" src="img/screens/skill-tree-SSS.webp" width="780" height="1688" alt="Push skill tree, with unlocked skills and the next ones to reach"></div></div>
+  </div>
+  <h2 style="margin-top:clamp(72px,9vw,120px)">Watch it, then do it.</h2>
+  <p class="lead">260 animated 3D demos show the full movement and the muscles at work.</p>
+  <div class="films" id="films"></div>
+</div></section>
+
+<section id="training"><div class="wrap">
+  <h2>Iron or bodyweight? Both.</h2>
+  <p class="lead">Bench on Monday, muscle-ups on Wednesday. Everything counts towards the same rank.</p>
+  <div class="pair">
+    <div class="plate"><img loading="lazy" data-src="img/art/dumb-{r}.webp" src="img/art/dumb-SSS.webp" alt=""><h3>Weight training</h3><p>51 exercises with weights and machines</p></div>
+    <div class="plate"><img loading="lazy" data-src="img/art/cali-{r}.webp" src="img/art/cali-SSS.webp" alt=""><h3>Calisthenics</h3><p>214 bodyweight exercises</p></div>
+  </div>
+  <div class="steps">
+    <div>
+      <h2>A plan that fits your week.</h2>
+      <ul class="rows">
+        <li><h3>Built around you</h3><p>Your goal, your equipment, your level and your training days. Or bring your own program.</p></li>
+        <li><h3>Log a set in one tap</h3><p>Your last performance is already filled in. Tick it, rest, go again.</p></li>
+        <li><h3>A recap every Sunday</h3><p>Workouts, records beaten and your weekly streak. One workout a week keeps it alive.</p></li>
+      </ul>
+    </div>
+    <div class="phone"><div><img loading="lazy" data-src="img/screens/live-{r}.webp" src="img/screens/live-SSS.webp" width="780" height="1688" alt="Workout in progress, with sets ready to tick"></div></div>
+    <div class="phone"><div><img loading="lazy" data-src="img/screens/recap-{r}.webp" src="img/screens/recap-SSS.webp" width="780" height="1688" alt="Weekly recap with records beaten"></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>You can’t grind your way to a rank.</h2>
+  <div class="versus">
+    <div class="xp"><h3>XP</h3><ul><li>Rewards showing up</li><li>Comes from planned workouts, progress and challenges</li><li>More sets don’t mean more XP</li></ul></div>
+    <div class="rk"><h3>Rank</h3><ul><li>Rewards getting stronger</li><li>Comes only from what you can lift, hold or repeat</li><li>XP never buys one</li></ul></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <h2>Before you ask.</h2>
+  <div>
+    <details open><summary>When does RANKVY come out?</summary><p>Soon, on Android. The date isn’t set yet.</p></details>
+    <details><summary>Do I need a gym?</summary><p>No. Tell the app what you have, from nothing at all to a full gym, and your program uses only that.</p></details>
+    <details><summary>I’m a beginner. Is it for me?</summary><p>Yes. Your first logged performance puts you on the ladder at rank F, and every skill tree starts with easy steps.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. You can use the app without one, and your training data stays on your phone.</p></details>
+    <details><summary>Are the ranks an official standard?</summary><p>No. The scale is RANKVY’s own. It’s there to measure you against yourself, with separate scales for women and men.</p></details>
+    <details><summary>Which languages does it speak?</summary><p>English, French, Spanish, Portuguese, Chinese, Hindi, Arabic and Russian.</p></details>
+    <details><summary>Is there a minimum age?</summary><p>Yes, RANKVY is for ages 15 and up.</p></details>
+  </div>
+</div></section>
+
+<section class="end" id="launch"><div class="wrap">
+  <img loading="lazy" src="img/crowns/Z-large.webp" width="560" height="560" alt="The golden crown of rank Z">
+  <h2>Nobody starts at the top.</h2>
+  <p class="lead">Everyone begins at F. How far you go is up to you.</p>
+  <!-- When the app is live, replace this span with a link to its Google Play page. -->
+  <span class="btn">Coming soon to Android</span>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#main"><img data-src="img/crowns/{r}.webp" src="img/crowns/SSS.webp" alt="">RANKVY</a>
+  <p>App screens show sample data. Programs and calorie figures are a guide, not medical advice.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), root=document.documentElement;
+// name, title, deep, main, bright, soft
+const ranks=[
+['F','Beginner','#3A3A41','#85858F','#C6C6CE','#E3E3E9'],
+['E','Novice','#2F3654','#707BA3','#A9B4DA','#D5DCF4'],
+['D','Intermediate','#0B4366','#1C8CC9','#45B8F2','#ABE0FB'],
+['C','Seasoned','#12502A','#2B9E4F','#55D07B','#B4EFC5'],
+['B','Advanced','#163A8A','#2B6EEA','#6AA5FF','#C0D8FF'],
+['A','Expert','#431A94','#7C3AED','#A970FF','#D7C2FF'],
+['S','Elite','#741440','#E0336E','#FF6D9F','#FFC2D6'],
+['SS','Master','#74400A','#DB7A18','#FFA94A','#FFDAAF'],
+['SSS','Legendary','#51515F','#A9A9BB','#EDEDF6','#FFFFFF'],
+['Z','Ultimate','#6B4A14','#CF9734','#FFD078','#FFEAC2']];
+$('crowns').innerHTML=ranks.map(([r,t])=>`<label><input type="radio" name="rank" id="rank-${r}" value="${r}" aria-label="Rank ${r}, ${t}"${r==='SSS'?' checked':''}><img src="img/crowns/${r}.webp" alt=""><span class="letter">${r}</span></label>`).join('');
+let current='SSS';
+function setRank(r){
+  const [,title,...c]=ranks.find(x=>x[0]===r); current=r; root.dataset.rank=r;
+  ['deep','main','bright','soft'].forEach((k,i)=>root.style.setProperty('--'+k,c[i]));
+  $('now').textContent=`Rank ${r}, ${title}`;
+  // Each picture is swapped once loaded, so nothing flashes; off-screen ones wait their turn.
+  for(const img of document.querySelectorAll('[data-src]')){
+    const src=img.dataset.src.replace('{r}',r);
+    if(img.loading==='lazy'){img.src=src;continue}
+    const next=new Image();next.onload=()=>{if(current===r)img.src=src};next.src=src;
+  }
+}
+$('crowns').addEventListener('change',e=>setRank(e.target.value));
+
+// ---- The climb ----
+const from=[0,12,24,36,48,60,72,82,90,100], climb=$('climb'), phone=$('climbPhone'), calm=matchMedia('(prefers-reduced-motion:reduce)');
+$('screens').innerHTML=ranks.map(([r,t],i)=>`<img ${i?'':'src="img/home/F.webp" style="visibility:visible" '}data-home="${r}" width="780" height="1688" alt="${i?'':'RANKVY home screen changing colour with each rank'}">`).join('')+'<div class="scan" id="scan"></div>';
+$('ladder').innerHTML=ranks.map(x=>`<i style="--c:${x[4]}"></i>`).join('');
+const shots=[...document.querySelectorAll('[data-home]')], rungs=[...$('ladder').children], scan=$('scan');
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();shots.forEach(i=>i.src||(i.src=`img/home/${i.dataset.home}.webp`));ranks.forEach(([r])=>{new Image().src=`img/crowns/${r}-large.webp`})}},{rootMargin:'1200px'}).observe(climb);
+
+// Shards of the old crown, sparks of the new colour, and a shock wave.
+const cv=$('fx'), cx=cv.getContext('2d'); let bits=[], waves=[], raf=0, last=0;
+function burst(oldC,newC,power){
+  if(calm.matches)return;
+  const b=cv.getBoundingClientRect(), k=$('bigCrown').getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==Math.round(b.width*d)||cv.height!==Math.round(b.height*d)){cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d)}
+  cx.setTransform(d,0,0,d,0,0);
+  const x=k.left-b.left+k.width/2,y=k.top-b.top+k.height/2,R=k.width/2;
+  for(let i=0;i<46+power*7;i++){const a=Math.random()*6.283,v=(160+Math.random()*620)*(.8+power*.05),big=i<26;
+    bits.push({x:x+Math.cos(a)*R*.4,y:y+Math.sin(a)*R*.3,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,r:big?7+Math.random()*17:2+Math.random()*3.5,a:Math.random()*6,w:(Math.random()-.5)*14,t:0,l:.7+Math.random()*.8,c:big?(i%3?oldC[1]:oldC[2]):(i%2?newC[2]:'#fff'),big})}
+  bits=bits.slice(-260);
+  waves.push({x,y,t:0,c:newC[2],R}); if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
+}
+function tick(now){
+  const dt=Math.min(.04,(now-last)/1000);last=now;cx.clearRect(0,0,cv.width,cv.height);
+  for(const w of waves){w.t+=dt/.75;if(w.t<1){const e=1-(1-w.t)**3;cx.globalAlpha=1-w.t;cx.strokeStyle=w.c;cx.lineWidth=16*(1-w.t)+1;cx.beginPath();cx.arc(w.x,w.y,w.R*.4+e*w.R*4.5,0,7);cx.stroke()}}
+  for(const p of bits){p.t+=dt/p.l;if(p.t>=1)continue;p.vy+=620*dt;p.vx*=1-1.4*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.w*dt;
+    cx.globalAlpha=1-p.t**2;cx.fillStyle=p.c;cx.beginPath();
+    if(p.big){for(let i=0;i<3;i++){const g=p.a+i*2.1,q=p.r*(i?0.62:1.35);cx.lineTo(p.x+Math.cos(g)*q,p.y+Math.sin(g)*q)}}else cx.arc(p.x,p.y,p.r,0,7);
+    cx.fill()}
+  cx.globalAlpha=1;bits=bits.filter(p=>p.t<1);waves=waves.filter(w=>w.t<1);
+  if(bits.length||waves.length)raf=requestAnimationFrame(tick);else{raf=0;cx.clearRect(0,0,cv.width,cv.height)}
+}
+let at=-1;
+function reach(n){
+  const x=ranks[n],c=x.slice(2),old=at;at=n;
+  ['deep','main','bright','soft'].forEach((k,i)=>climb.style.setProperty('--'+k,c[i]));
+  $('ghost').textContent=x[0];$('bigName').textContent=x[1];
+  const im=$('bigCrown');im.src=`img/crowns/${x[0]}-large.webp`;im.classList.remove('pop');void im.offsetWidth;
+  if(old>=0){im.classList.add('pop');burst(ranks[old].slice(2),c,n)}
+}
+let queued=false;
+function scene(){
+  queued=false;
+  const b=climb.getBoundingClientRect(),vh=innerHeight; if(b.top>vh*1.2||b.bottom<-vh*.2)return;
+  // Ten steps. In each: a pause on the screen, then the next colour sweeps up it.
+  const p=Math.min(9.999,Math.max(0,-b.top/(b.height-vh))*9.7+.3), i=Math.floor(p), f=p-i;
+  let s=i<9?Math.min(1,Math.max(0,(f-.45)/.5)):0; s=s*s*(3-2*s); if(calm.matches)s=s>.5?1:0;
+  shots.forEach((im,k)=>{im.style.visibility=k===i||(k===i+1&&s>0)?'visible':'hidden';im.style.clipPath=k===i+1?`inset(${(1-s)*100}% 0 0 0)`:'none'});
+  scan.style.opacity=s>0&&s<1?1:0;scan.style.top=`calc(26px + (100% - 26px)*${1-s})`;
+  const n=s>=.5?i+1:i; if(n!==at)reach(n);
+  const q=p<.7?(p-.3)/.4:Math.min(9.0001,p+.3), j=Math.min(9,Math.floor(p<.7?0:q)), g=p<.7?q:q-j;
+  $('pts').textContent=Math.floor(j<9?from[j]+(from[j+1]-from[j])*Math.min(.999,g):100);
+  rungs.forEach((e,k)=>e.style.setProperty('--f',k<n?1:k===n?(n===9?1:Math.min(1,Math.max(.12,g))):0));
+  if(!calm.matches){const w=Math.cos(Math.PI*(i+s)),h=Math.sin(Math.PI*s);phone.style.transform=`rotateX(${7-h*9}deg) rotateY(${w*20}deg) rotateZ(${w*-3}deg) scale(${1+h*.07})`}
+}
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(scene)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);reach(0);scene();
+
+const trees=[['Push',30],['Pull',37],['Muscle-up',17],['Dips',34],['Levers',30],['Planche',30],['Handstand',41],['Core',40],['Legs',32]];
+$('trees').innerHTML=trees.map(([n,v])=>`<li><span>${n}</span><span><i style="width:${v/41*100}%"></i></span><span>${v}</span></li>`).join('');
+
+// Film sheets: frames in rows of six, played forwards then backwards.
+const films=[['planche','Planche','SS',41],['front_lever','Front lever','S',41],['human_flag','Human flag','S',41],['muscle_up','Muscle-up','C',60],['pistol_squat','Pistol squat','D',40],['bench_press','Bench press','',40]];
+$('films').innerHTML=films.map(([f,n,r],i)=>`<figure class="plate"><div class="reel" data-i="${i}" role="img" aria-label="${n} demonstration"></div><figcaption>${n}${r?`<span><img src="img/crowns/${r}.webp" alt="">Rank ${r}</span>`:'<span>Weights</span>'}</figcaption></figure>`).join('');
+const reels=[...document.querySelectorAll('.reel')].map(el=>{const n=films[el.dataset.i][3];return{el,n,rows:Math.ceil(n/6),on:false}});
+const show=(o,k)=>{o.el.style.backgroundPosition=`${k%6*20}% ${Math.floor(k/6)/(o.rows-1)*100}%`};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const io=new IntersectionObserver(es=>es.forEach(e=>{const o=reels[e.target.dataset.i];o.on=e.isIntersecting;
+  if(o.on&&!o.el.style.backgroundImage)o.el.style.backgroundImage=`url(img/films/${films[e.target.dataset.i][0]}.webp)`}),{rootMargin:'150px'});
+reels.forEach(o=>{io.observe(o.el);show(o,Math.floor(o.n*.6))});
+const HOLD=12;
+setInterval(()=>{if(still.matches||document.hidden)return;const t=Math.floor(performance.now()/50);
+  for(const o of reels)if(o.on){const L=o.n-1,k=t%(2*(L+HOLD));show(o,k<L?k:k<L+HOLD?L:k<2*L+HOLD?2*L+HOLD-k:0)}},50);
+}
+</script>
+</body>
+</html>
